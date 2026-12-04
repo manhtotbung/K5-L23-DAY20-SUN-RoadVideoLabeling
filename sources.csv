@@ -1,0 +1,11 @@
+clip_id,video_file,source_type,url_or_owner,licence_or_consent,recorded_date,location,start_time,scene,conditions,overlap,note
+c01,v01.mp4,tu_quay,Đỗ Phương Mạnh (2A202603148),nhóm tự quay (không lái xe),2026-12-03,Gia Lâm - Hà Nội,00:00:10,giao_lo_co_den,day/clear,yes,Overlap 1: giao lộ có đèn nhiều xe máy che vạch
+c02,v02.mp4,tu_quay,Nguyễn Thị Minh Trang (2A202603107),nhóm tự quay (không lái xe),2026-12-03,Long Biên - Hà Nội,00:00:15,hem_vach_mo,day/overcast,yes,Overlap 2: hẻm hẹp vạch mờ và xe máy che mặt đường
+c03,v03.mp4,tu_quay,Lương Đức Mạnh (2A202603155),nhóm tự quay (không lái xe),2026-12-03,Hai Bà Trưng - Hà Nội,00:00:20,giao_lo_co_den,day/clear,no,Dùng chạy thử pre-label Task 2 (annotator: manhdp)
+c04,v04.mp4,tu_quay,Đỗ Phương Mạnh (2A202603148),nhóm tự quay (không lái xe),2026-12-03,Cầu Giấy - Hà Nội,00:00:05,vach_ro,day/clear,no,Đường trục chính vạch kẻ rõ (annotator: manhdp)
+c05,v05.mp4,dashcam_nguoi_than,ChuXe_NVA,chủ xe đồng ý dùng nội bộ,2026-12-01,Hoàn Kiếm - Hà Nội,00:01:05,vach_ro,night/clear,no,Ban đêm; có timestamp góc dưới trái - vùng không gán (annotator: trangntm)
+c06,v06.mp4,dashcam_nguoi_than,ChuXe_NVB,chủ xe đồng ý dùng nội bộ,2026-12-01,Đống Đa - Hà Nội,00:00:42,hem_vach_mo,day/clear,no,Ngõ đông xe không có vạch phân làn (annotator: trangntm)
+c07,v07.mp4,creative_commons,https://www.youtube.com/watch?v=REPLACE_CC_1,CC BY 4.0,2025-11-15,TP.HCM,00:02:10,nhieu_bien,day/clear,no,Đoạn nhiều biển cấm và biển phụ (annotator: trangntm)
+c08,v08.mp4,creative_commons,https://www.youtube.com/watch?v=REPLACE_CC_2,CC BY 4.0,2025-11-18,Đà Nẵng,00:01:30,nhieu_bien,day/rain,no,Trời mưa nhẹ; nhiều biển chỉ dẫn (annotator: manhld3)
+c09,v09.mp4,tu_quay,Nguyễn Thị Minh Trang (2A202603107),nhóm tự quay (không lái xe),2026-12-03,Thanh Xuân - Hà Nội,00:00:30,vach_ro,day/clear,no,Vạch đứt và vạch liền song song (annotator: manhld3)
+c10,v10.mp4,tu_quay,Lương Đức Mạnh (2A202603155),nhóm tự quay (không lái xe),2026-12-03,Hoàng Mai - Hà Nội,00:00:25,giao_lo_co_den,day/overcast,no,Ngã tư có đèn đếm ngược và vạch ngựa vằn (annotator: manhld3)

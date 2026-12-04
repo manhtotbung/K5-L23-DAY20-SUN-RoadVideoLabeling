@@ -1,0 +1,26 @@
+# Privacy & Lab Day 20 rule (QCD-26):
+# Raw videos and unblurred frames may contain license plates / faces / GPS.
+# Keep them ONLY locally and in the class Google Drive folder — NEVER push to public GitHub.
+raw/*
+!raw/.gitkeep
+frames/*
+!frames/.gitkeep
+contact_sheet.jpg
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# Pre-label model weights (downloaded automatically by ultralytics)
+*.pt
+*.onnx
+
+# Python caches & temporary artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

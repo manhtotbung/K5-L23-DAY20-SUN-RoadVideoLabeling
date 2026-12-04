@@ -1,0 +1,127 @@
+[
+  {
+    "name": "lane",
+    "color": "#ff9f1c",
+    "type": "polyline",
+    "attributes": [
+      {
+        "name": "position",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "L1",
+        "values": ["L1", "R1", "L2", "R2", "other"]
+      },
+      {
+        "name": "style",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "solid",
+        "values": ["solid", "dashed"]
+      },
+      {
+        "name": "color",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "white",
+        "values": ["white", "yellow", "other"]
+      },
+      {
+        "name": "kind",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "single",
+        "values": ["single", "double"]
+      }
+    ]
+  },
+  {
+    "name": "drivable",
+    "color": "#2ec4b6",
+    "type": "polygon",
+    "attributes": [
+      {
+        "name": "area_type",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "direct",
+        "values": ["direct", "alternative"]
+      }
+    ]
+  },
+  {
+    "name": "traffic_light",
+    "color": "#e71d36",
+    "type": "rectangle",
+    "attributes": [
+      {
+        "name": "color",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "unknown",
+        "values": ["red", "yellow", "green", "off", "unknown"]
+      },
+      {
+        "name": "type",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "vehicle",
+        "values": ["vehicle", "pedestrian", "beacon"]
+      },
+      {
+        "name": "facing",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "front",
+        "values": ["front", "side", "back"]
+      },
+      {
+        "name": "edge_zone",
+        "mutable": true,
+        "input_type": "checkbox",
+        "default_value": "false",
+        "values": ["false"]
+      }
+    ]
+  },
+  {
+    "name": "traffic_sign",
+    "color": "#3a86ff",
+    "type": "rectangle",
+    "attributes": [
+      {
+        "name": "group",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "prohibitory",
+        "values": [
+          "prohibitory",
+          "mandatory",
+          "warning",
+          "information",
+          "supplementary",
+          "other"
+        ]
+      },
+      {
+        "name": "facing",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "front",
+        "values": ["front", "side", "back"]
+      },
+      {
+        "name": "edge_zone",
+        "mutable": true,
+        "input_type": "checkbox",
+        "default_value": "false",
+        "values": ["false"]
+      }
+    ]
+  },
+  {
+    "name": "crosswalk",
+    "color": "#8338ec",
+    "type": "polygon",
+    "attributes": []
+  }
+]

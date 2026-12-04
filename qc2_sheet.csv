@@ -1,0 +1,4 @@
+sample_id,clip_id,frame_idx,label,track_id,qc_code,severity,status,note,reviewer
+S001,c03,0,lane,0,,none,pass,Vạch L1 vẽ đúng tâm từ gần ra xa,Đỗ Phương Mạnh
+S002,c03,0,drivable,1,,none,pass,Polygon direct không tràn vỉa hè,Đỗ Phương Mạnh
+S003,c03,0,traffic_light,2,,none,pass,Hộp sát vỏ đèn màu xanh chính xác,Đỗ Phương Mạnh

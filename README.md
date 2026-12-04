@@ -1,5 +1,7 @@
 # Lab Ngày 20 · Xưởng nhãn video Road/SVM — Báo cáo Nhóm `sun`
 
+- **Báo cáo tổng hợp đầy đủ (đọc/nộp chính):** 👉 **[`REPORT.md`](REPORT.md)** · **[`REPORT.pdf`](REPORT.pdf)**
+- **Slide thuyết trình 5 trang:** [`present.pdf`](present.pdf) · [`present.pptx`](present.pptx)
 - **Lớp / Bài lab:** AI20K K5 · L2–L3 · Ngày 20 (Xưởng nhãn video Road/SVM) · **Ngày nộp:** `2026-12-04`
 - **Repository nộp báo cáo (không chứa video/ảnh gốc chưa làm mờ):** https://github.com/manhtotbung/K5-L23-DAY20-SUN-RoadVideoLabeling
 - **Google Drive nội bộ nhóm (chứa `contact_sheet.jpg`, `frames/`, `raw/`):** https://drive.google.com/drive/folders/1NZHRIYEdui6nGhIlDt_FFryGs6epGeas

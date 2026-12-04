@@ -54,3 +54,9 @@
 - **F1 so với team-gold (micro):** `0.993` → quy đổi thang 13 điểm: **13.00 / 13.0**
 - **Độ lệch đường vạch so với team-gold:** `1.58 px`
 - **ID switch so với team-gold:** `0`
+
+## 6. Nhận xét nhanh
+
+- F1 và kappa tăng mạnh ở v1 chủ yếu vì guideline v1 đã chốt rõ 3 ca hay gây lệch: tách đồng hồ đếm ngược khỏi `traffic_light` (CR-sun-01), chốt ngưỡng che ≤ 3 frame cho `lane` (CR-sun-02), và dừng `drivable` ở mép ngoài hàng xe đỗ (CR-sun-03). Sau khi thống nhất, `lane`, `drivable`, `crosswalk` đạt F1 = 1.000 và ID switch/flicker về 0.
+- Điểm còn thấp nhất là `traffic_light.facing` (kappa 0.709); `traffic_sign` và `traffic_light` cũng chưa tuyệt đối (F1 0.970 và 0.983). Đây là các lớp có biển/đèn nhỏ, dễ bị che hoặc ảnh đêm tối nên cần lưu ý khi duyệt CR.
+- Kết luận: v1 đủ đồng thuận để dùng làm nhãn chung; phần nên theo dõi tiếp là góc quay đèn/biển (`facing`) và các biển nhỏ bị che.

@@ -12,7 +12,9 @@ Cách dùng:
 from __future__ import annotations
 
 import argparse
+import base64
 import html
+import mimetypes
 import re
 import shutil
 import subprocess
@@ -36,9 +38,31 @@ def find_chromium() -> Optional[Path]:
     return None
 
 
-def _inline_md(text: str) -> str:
+def _img_data_uri(src: str, base_dir: Optional[Path]) -> Optional[str]:
+    if base_dir is None:
+        return None
+    p = (base_dir / src).resolve()
+    if not p.exists() or not p.is_file():
+        return None
+    mime, _ = mimetypes.guess_type(str(p))
+    mime = mime or "image/jpeg"
+    b64 = base64.b64encode(p.read_bytes()).decode("ascii")
+    return f"data:{mime};base64,{b64}"
+
+
+def _inline_md(text: str, base_dir: Optional[Path] = None) -> str:
     s = html.escape(text)
+
+    def _repl_img(m: re.Match) -> str:
+        alt, src = m.group(1), m.group(2)
+        uri = _img_data_uri(src, base_dir)
+        if uri:
+            return f'<img src="{uri}" alt="{alt}" style="max-width:100%;height:auto;border-radius:6px;display:block;margin:4px auto;">'
+        return f"<i>[{alt}: {src}]</i>"
+
+    s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", _repl_img, s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"<span>\1</span>", s)
     s = re.sub(r"(?<!href=\")(https?://[^\s<]+)", r'<a href="\1">\1</a>', s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
@@ -47,13 +71,15 @@ def _inline_md(text: str) -> str:
     return s
 
 
-def markdown_to_html(md_text: str, title: str) -> str:
-    """Chuyển đổi Markdown chuẩn (heading, list, table, blockquote) sang HTML gọn 1 trang A4."""
+def markdown_to_html(md_text: str, title: str, base_dir: Optional[Path] = None) -> str:
+    """Chuyển đổi Markdown chuẩn (heading, list, table, code block, image, blockquote) sang HTML."""
     lines = md_text.splitlines()
     out = []
     in_ul = False
     in_ol = False
     in_table = False
+    in_code = False
+    code_buf = []
 
     def close_lists():
         nonlocal in_ul, in_ol
@@ -74,6 +100,25 @@ def markdown_to_html(md_text: str, title: str) -> str:
     while i < len(lines):
         raw = lines[i]
         s = raw.strip()
+
+        if s.startswith("```"):
+            close_lists()
+            close_table()
+            if not in_code:
+                in_code = True
+                code_buf = []
+            else:
+                out.append("<pre>" + html.escape("\n".join(code_buf)) + "</pre>")
+                in_code = False
+                code_buf = []
+            i += 1
+            continue
+
+        if in_code:
+            code_buf.append(raw)
+            i += 1
+            continue
+
         if not s:
             close_lists()
             close_table()
@@ -91,14 +136,14 @@ def markdown_to_html(md_text: str, title: str) -> str:
             close_lists()
             cells = [c.strip() for c in s.strip("|").split("|")]
             if not in_table:
-                out.append("<table><thead><tr>" + "".join(f"<th>{_inline_md(c)}</th>" for c in cells) + "</tr></thead><tbody>")
+                out.append("<table><thead><tr>" + "".join(f"<th>{_inline_md(c, base_dir)}</th>" for c in cells) + "</tr></thead><tbody>")
                 in_table = True
                 # Bỏ qua dòng gạch ngang | --- | --- |
                 if i + 1 < len(lines) and set(lines[i + 1].replace("|", "").replace(":", "").replace("-", "").strip()) == set():
                     i += 2
                     continue
             else:
-                out.append("<tr>" + "".join(f"<td>{_inline_md(c)}</td>" for c in cells) + "</tr>")
+                out.append("<tr>" + "".join(f"<td>{_inline_md(c, base_dir)}</td>" for c in cells) + "</tr>")
             i += 1
             continue
 
@@ -106,16 +151,16 @@ def markdown_to_html(md_text: str, title: str) -> str:
 
         if s.startswith("### "):
             close_lists()
-            out.append(f"<h3>{_inline_md(s[4:])}</h3>")
+            out.append(f"<h3>{_inline_md(s[4:], base_dir)}</h3>")
         elif s.startswith("## "):
             close_lists()
-            out.append(f"<h2>{_inline_md(s[3:])}</h2>")
+            out.append(f"<h2>{_inline_md(s[3:], base_dir)}</h2>")
         elif s.startswith("# "):
             close_lists()
-            out.append(f"<h1>{_inline_md(s[2:])}</h1>")
+            out.append(f"<h1>{_inline_md(s[2:], base_dir)}</h1>")
         elif s.startswith("> "):
             close_lists()
-            out.append(f"<blockquote>{_inline_md(s[2:])}</blockquote>")
+            out.append(f"<blockquote>{_inline_md(s[2:], base_dir)}</blockquote>")
         elif re.match(r"^\d+\.\s+", s):
             if in_ul:
                 out.append("</ul>")
@@ -124,7 +169,7 @@ def markdown_to_html(md_text: str, title: str) -> str:
                 out.append("<ol>")
                 in_ol = True
             item = re.sub(r"^\d+\.\s+", "", s)
-            out.append(f"<li>{_inline_md(item)}</li>")
+            out.append(f"<li>{_inline_md(item, base_dir)}</li>")
         elif s.startswith("- ") or s.startswith("* "):
             if in_ol:
                 out.append("</ol>")
@@ -137,14 +182,16 @@ def markdown_to_html(md_text: str, title: str) -> str:
                 body_item = "☐ " + body_item[4:]
             elif body_item.startswith("[x] ") or body_item.startswith("[X] "):
                 body_item = "☑ " + body_item[4:]
-            out.append(f"<li>{_inline_md(body_item)}</li>")
+            out.append(f"<li>{_inline_md(body_item, base_dir)}</li>")
         else:
             close_lists()
-            out.append(f"<p>{_inline_md(s)}</p>")
+            out.append(f"<p>{_inline_md(s, base_dir)}</p>")
         i += 1
 
     close_lists()
     close_table()
+    if in_code and code_buf:
+        out.append("<pre>" + html.escape("\n".join(code_buf)) + "</pre>")
 
     body = "\n".join(out)
     return f"""<!doctype html>
@@ -154,17 +201,19 @@ def markdown_to_html(md_text: str, title: str) -> str:
 <title>{html.escape(title)}</title>
 <style>
   @page {{ size: A4; margin: 12mm 14mm; }}
-  body {{ font-family: "Segoe UI", system-ui, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #222; margin: 0; }}
+  body {{ font-family: "Segoe UI", system-ui, sans-serif; font-size: 10pt; line-height: 1.45; color: #222; margin: 0; }}
   h1 {{ font-size: 16pt; color: #1a3355; border-bottom: 3px solid #2e548a; padding-bottom: 4px; margin: 0 0 8px; }}
-  h2 {{ font-size: 12.5pt; color: #2e548a; margin: 12px 0 6px; }}
-  h3 {{ font-size: 11pt; color: #1a3355; margin: 8px 0 4px; }}
+  h2 {{ font-size: 12.2pt; color: #2e548a; margin: 12px 0 6px; page-break-after: avoid; }}
+  h3 {{ font-size: 10.8pt; color: #1a3355; margin: 8px 0 4px; page-break-after: avoid; }}
   p, li {{ margin: 3px 0; }}
   ul, ol {{ padding-left: 18px; margin: 4px 0; }}
-  code {{ font-family: Consolas, monospace; font-size: 9.5pt; background: #e8effa; padding: 1px 4px; border-radius: 3px; color: #1a3355; }}
-  blockquote {{ margin: 6px 0; padding: 6px 10px; border-left: 4px solid #c83538; background: #fdf3f3; font-size: 9.8pt; }}
-  table {{ width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 9.5pt; }}
+  code {{ font-family: Consolas, monospace; font-size: 9pt; background: #e8effa; padding: 1px 4px; border-radius: 3px; color: #1a3355; }}
+  pre {{ font-family: Consolas, monospace; font-size: 8.8pt; background: #f4f7fc; border: 1px solid #d5deec; border-left: 4px solid #2e548a; padding: 8px 10px; border-radius: 4px; white-space: pre-wrap; margin: 6px 0; }}
+  blockquote {{ margin: 6px 0; padding: 6px 10px; border-left: 4px solid #c83538; background: #fdf3f3; font-size: 9.5pt; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 9.2pt; }}
   th {{ background: #2e548a; color: #fff; text-align: left; padding: 5px 8px; }}
   td {{ border: 1px solid #d5deec; padding: 5px 8px; vertical-align: top; }}
+  img {{ max-width: 100%; max-height: 260px; object-fit: contain; }}
   hr {{ border: 0; border-top: 1px solid #d5deec; margin: 8px 0; }}
 </style>
 </head>
@@ -210,7 +259,7 @@ def main() -> int:
         return 0
 
     md_text = args.md.read_text(encoding="utf-8")
-    rendered = markdown_to_html(md_text, title=args.md.stem)
+    rendered = markdown_to_html(md_text, title=args.md.stem, base_dir=args.md.resolve().parent)
     with tempfile.TemporaryDirectory() as tmp:
         tmp_html = Path(tmp) / f"{args.md.stem}.html"
         tmp_html.write_text(rendered, encoding="utf-8")

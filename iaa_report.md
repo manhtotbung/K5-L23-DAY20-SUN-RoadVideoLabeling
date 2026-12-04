@@ -43,7 +43,7 @@
 | `traffic_sign.group` | 1.000 | Tốt (≥0.8) |
 | `traffic_sign.occluded` | 1.000 | Tốt (≥0.8) |
 
-## 4. Ba chỗ đồng thuận thấp nhất (v1)
+## 4. Ba chỉ số còn thấp nhất (v1)
 
 1. Thuộc tính `traffic_light.facing`: Cohen's kappa = 0.709
 2. Lớp `traffic_sign`: F1 = 0.970 (TP=127, FP=2, FN=6)

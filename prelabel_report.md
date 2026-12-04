@@ -35,5 +35,5 @@
 3. **Nhiễu đèn đường/biển trang trí & sai màu HSV (`c10`, đối chứng phụ `c03`):** Ban đêm ở `c10`, đèn toà nhà/đèn đường gây 3 track giả (`#5, #6, #10`) và heuristic HSV đọc đèn đỏ thành `yellow`; kiểm thử đối chứng trên `c03` (4 track) cho thấy COCO còn nhận nhầm trụ hoa trang trí `"2020"` vòng xoay thành `stop sign` và `traffic_light`.
 
 ## 4. Chốt Pre-label cho Round 1
-- Giữ `yolov8n (COCO, imgsz=1280, conf=0.15) + 5fps tracker` làm pre-label **tham khảo phụ** cho `traffic_light` ở cảnh ban ngày giao lộ lớn (`c01` có 24 track ứng viên, nhưng ban đêm `c10` chỉ đạt 40.0% giữ+sửa hữu ích và 60.0% phải xoá).
+- Giữ `yolov8n (COCO, imgsz=1280, conf=0.15) + 5fps tracker` làm pre-label **tham khảo phụ** cho `traffic_light` ở cảnh ban ngày giao lộ lớn. Trên `c01` model cho 24 track ứng viên; trên `c10` ban đêm chỉ đạt 40.0% giữ+sửa hữu ích và 60.0% phải xoá.
 - Toàn bộ 5 lớp (`lane`, `drivable`, `crosswalk`, `traffic_sign`, và tinh chỉnh `traffic_light`) được gán bằng **keyframe + nội suy (interpolation)** trong CVAT để bảo đảm không nhiễm lỗi từ model nước ngoài.

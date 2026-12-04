@@ -196,16 +196,16 @@ def markdown_to_html(md_text: str, title: str, base_dir: Optional[Path] = None, 
     body = "\n".join(out)
     if compact:
         css_extra = """
-  @page { size: A4; margin: 7mm 10mm; }
-  body { font-size: 8.3pt; line-height: 1.28; }
-  h1 { font-size: 13pt; margin: 0 0 4px; padding-bottom: 2px; }
-  h2 { font-size: 9.8pt; margin: 6px 0 3px; }
-  p, li { margin: 1.5px 0; }
-  ul, ol { padding-left: 15px; margin: 2px 0; }
-  table { font-size: 7.9pt; margin: 3px 0; }
-  th, td { padding: 3px 5px; }
-  code { font-size: 7.8pt; padding: 0 3px; }
-  hr { margin: 4px 0; }
+  @page { size: A4; margin: 6mm 9mm; }
+  body { font-size: 7.9pt; line-height: 1.23; }
+  h1 { font-size: 12.5pt; margin: 0 0 3px; padding-bottom: 2px; }
+  h2 { font-size: 9.4pt; margin: 5px 0 2px; }
+  p, li { margin: 1px 0; }
+  ul, ol { padding-left: 14px; margin: 1.5px 0; }
+  table { font-size: 7.6pt; margin: 2.5px 0; }
+  th, td { padding: 2.5px 5px; }
+  code { font-size: 7.5pt; padding: 0 2.5px; }
+  hr { margin: 3px 0; }
 """
     else:
         css_extra = ""

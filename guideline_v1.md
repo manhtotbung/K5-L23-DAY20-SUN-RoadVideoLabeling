@@ -2,13 +2,13 @@
 
 - **Nhóm:** `sun` (Đỗ Phương Mạnh · Nguyễn Thị Minh Trang · Lương Đức Mạnh)
 - **Guideline owner (Round 2):** Lương Đức Mạnh (`2A202603155`) · **Reviewer (Round 2):** Đỗ Phương Mạnh (`2A202603148`) · **IAA Lead (Round 2):** Nguyễn Thị Minh Trang (`2A202603107`) · **Ngày:** `2026-12-04`
-- **Cập nhật từ:** `guideline_v0` (xem chi tiết các mã form đã được coach duyệt trong `changelog.md`).
+- **Cập nhật từ:** `guideline_v0` (xem chi tiết các mã CR Form trong `changelog.md` và `cr_forms.csv`).
 
 ---
 
 ## 1. Năm lớp nhãn chính
 
-Giữ nguyên 5 lớp chính từ v0: `lane`, `drivable`, `traffic_light`, `traffic_sign`, `crosswalk`. (Chi tiết bảng thuộc tính giữ nguyên từ v0, bổ sung các quy tắc làm rõ từ các CR form đã được duyệt bên dưới).
+Giữ nguyên 5 lớp chính từ v0: `lane`, `drivable`, `traffic_light`, `traffic_sign`, `crosswalk` (không gán xe cộ và người đi bộ — dùng cờ `occluded`).
 
 | Lớp nhãn | Dạng CVAT | Thuộc tính bắt buộc |
 | --- | --- | --- |
@@ -22,22 +22,25 @@ Giữ nguyên 5 lớp chính từ v0: `lane`, `drivable`, `traffic_light`, `traf
 
 ## 2. Năm quy tắc video cốt lõi
 
-Giữ nguyên 5 quy tắc video từ `guideline_v0` (QCV-21 đến QCV-24) và bổ sung các điều khoản đã được coach duyệt ở Mục 3.
+Giữ nguyên 5 quy tắc video từ `guideline_v0` (QCV-21 giữ Track ID · QCV-24 xử lý che khuất & vòng đời track · QCV-22 chống flicker thuộc tính · QCV-23 keyframe + nội suy chống giật > 10 px) và bổ sung các làm rõ ở Mục 3.
 
 ---
 
-## 3. Quy tắc bổ sung & làm rõ trong v1 *(cập nhật theo mã CR được Coach Approve)*
+## 3. Quy tắc bổ sung & làm rõ trong v1 *(gắn mã CR Form của nhóm `sun`)*
 
-> **Hướng dẫn sử dụng trong buổi:** Thay thế `[CR-sun-01]`… bằng mã form thật mà Coach đã duyệt ở Task 5. Không đưa vào v1 những đề xuất bị Coach `Reject` hoặc chưa duyệt (`Need info`).
+> **Trạng thái quản trị:** Các điều khoản dưới đây tương ứng 3 Form CR (`CR-sun-01..03`) nhóm đã lập bằng ảnh đã làm mờ `QCD-26` (xem `cr_forms.csv`). Bản `v1` chỉ chính thức chốt `Release` sau khi Coach bấm `Approve` trên Google Form của lớp.
 
-- **`[CR-sun-01]` Đèn đếm ngược tại giao lộ:** Không gán đồng hồ đếm ngược độc lập; nếu đồng hồ nằm liền khối trong cùng vỏ đèn tín hiệu thì hộp `traffic_light` chỉ ôm phần hộp chứa các bóng đèn đỏ/vàng/xanh (không kéo dài sang màn hình số).
-- **`[CR-sun-02]` Vạch làn bị xe máy che kín dài trong hẻm/giao lộ:** Giữ cùng Track ID và bật `occluded = true` khi đoạn bị che ≤ 3 frame và vẫn thấy ít nhất một đầu vạch; nếu bị che hoàn toàn > 3 frame hoặc mất dấu hoàn toàn cả hai đầu thì đóng track (`outside = 1`) và mở track mới khi vạch hiện lại rõ.
-- **`[CR-sun-03]` Ranh giới `drivable` trong hẻm có xe đỗ cố định sát tường:** Nếu dãy xe máy dựng thành hàng dọc cố định sát cửa nhà chiếm mép đường (chức năng đỗ xe, tương tự dải đỗ sát lề ở Road v1.0), ranh giới `drivable` dừng ở mép ngoài hàng xe đỗ; chỉ vẽ xuyên qua xe đang lưu thông.
+- **`[CR-sun-01]` Đèn đếm ngược tại giao lộ (`c01` f015–f020 — `blurred_preview/c01_f018_blur.jpg`):** Hộp `traffic_light` chỉ ôm sát phần vỏ chứa 3 bóng đèn (đỏ/vàng/xanh); **không** ôm màn hình đồng hồ đếm ngược gắn cạnh (`01`, `18`) hoặc gắn phía trên vỏ đèn.
+- **`[CR-sun-02]` Ngưỡng nối track khi vạch bị xe che khuất (`c01` f005–f009 — `blurred_preview/c01_f006_blur.jpg`, `c04` f011–f018):** Giữ cùng Track ID và bật `occluded = true` nếu đoạn bị che **≤ 3 frame liên tiếp** và vẫn thấy rõ đầu vạch; nếu bị che kín **> 3 frame** hoặc mất dấu hoàn toàn thì đóng track (`outside = 1`) và mở Track ID mới khi vạch hiện lại.
+- **`[CR-sun-03]` Ranh giới `drivable` trong hẻm có xe đỗ cố định & biển mờ (`c02` f001–f020 — `blurred_preview/c02_f015_blur.jpg`, `c06`):** Trong hẻm không vỉa hè/không vạch, dãy ô tô và xe máy đỗ cố định dọc sát tường nhà được tính là vùng đỗ xe không thuộc `drivable` — polygon dừng ở mép ngoài hàng xe đỗ (chỉ vẽ xuyên qua xe đang lưu thông). Với biển nhỏ bị dây/cây che > 50% nhưng cao ≥ 8 px (`EC-04`), giữ track và gán `group = other`, `occluded = true`.
+- **Ví dụ chuẩn (Loại A — `EC-06`, `c08` f008–f017):** Cụm giao cắt đường sắt trên cùng trụ luôn tách thành 3 track riêng: biển chữ thập `W.211a` (`traffic_sign / warning`), cặp đèn nháy đôi (`traffic_light / beacon`), và bảng chữ `"ĐÈN ĐỎ DỪNG LẠI"` (`traffic_sign / supplementary`).
 
 ---
 
-## 4. Vùng không gán nhãn & Lỗi dữ liệu (Loại D)
+## 4. Vùng không gán nhãn (Exclusion Zones) & Lỗi dữ liệu (Loại D)
 
-Giữ nguyên danh sách vùng không gán từ v0 và bổ sung các vùng đặc thù phát hiện ở Task 5 (đồng bộ với cột `note` của `sources.csv`):
-- `[VD: c05 — dải timestamp + tốc độ góc dưới bên trái (y > 660 px, x < 420 px)]`
-- `[VD: c08 — vệt nước mờ cục bộ trên kính lái góc trên phải]`
+Đồng bộ với cột `note` của `sources.csv` (không thay clip sau 10:05):
+- **`c09` (`EC-05` — `blurred_preview/c09_f003_blur.jpg`):** Dải timestamp + toạ độ GPS Vietmap G39 góc dưới phải (`y > 636, x > 735`) — dừng polyline `R1` và polygon `drivable` tại `y = 636`; che đen góc dưới phải theo `QCD-26` khi trích ảnh ra ngoài.
+- **`c04`:** Logo đỏ góc trên trái và nắp taplo đáy khung hình (`y > 528`).
+- **`c07`:** Cần gạt mưa góc dưới trái (`x < 240, y > 180`).
+- **`c01`, `c03`, `c05`, `c08`:** Bảng chúc mừng năm mới 2025 (`c01`), trụ hoa 2020 (`c03`), biển quảng cáo Bia Saigon (`c05`), băng rôn khuyến mãi 30.000đ (`c08`) và logo kênh góc trên trái (`c08`).

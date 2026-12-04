@@ -38,6 +38,8 @@ def find_chromium() -> Optional[Path]:
 
 def _inline_md(text: str) -> str:
     s = html.escape(text)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"(?<!href=\")(https?://[^\s<]+)", r'<a href="\1">\1</a>', s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"\*([^*]+)\*", r"<i>\1</i>", s)
@@ -130,7 +132,12 @@ def markdown_to_html(md_text: str, title: str) -> str:
             if not in_ul:
                 out.append("<ul>")
                 in_ul = True
-            out.append(f"<li>{_inline_md(s[2:])}</li>")
+            body_item = s[2:]
+            if body_item.startswith("[ ] "):
+                body_item = "☐ " + body_item[4:]
+            elif body_item.startswith("[x] ") or body_item.startswith("[X] "):
+                body_item = "☑ " + body_item[4:]
+            out.append(f"<li>{_inline_md(body_item)}</li>")
         else:
             close_lists()
             out.append(f"<p>{_inline_md(s)}</p>")

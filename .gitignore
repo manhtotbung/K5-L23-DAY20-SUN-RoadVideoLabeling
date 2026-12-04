@@ -1,26 +1,32 @@
-# Privacy & Lab Day 20 rule (QCD-26):
-# Raw videos and unblurred frames may contain license plates / faces / GPS.
-# Keep them ONLY locally and in the class Google Drive folder — NEVER push to public GitHub.
-raw/*
-!raw/.gitkeep
-frames/*
-!frames/.gitkeep
+# === BẮT BUỘC: CHỐNG RÒ RỈ DỮ LIỆU & QUYỀN RIÊNG TƯ (QCD-26, REPO PUBLIC) ===
+# Dữ liệu video và ảnh frame gốc chưa làm mờ biển số/mặt người CHỈ lưu trên Drive nhóm, TUYỆT ĐỐI KHÔNG push lên GitHub Public!
+raw/
+frames/
+delivery_by_member/
 contact_sheet.jpg
 *.mp4
 *.mov
 *.avi
 *.mkv
 *.webm
+*.ts
 
-# Pre-label model weights (downloaded automatically by ultralytics)
+# Model weights nặng (Ultralytics tự tải khi chạy)
 *.pt
 *.onnx
 
-# Python caches & temporary artifacts
+# Python / OS / IDE
 __pycache__/
 *.py[cod]
-.pytest_cache/
 .venv/
 venv/
+.pytest_cache/
 .DS_Store
 Thumbs.db
+*.log
+
+# Giữ lại cấu trúc thư mục rỗng và ảnh đã làm mờ hợp lệ (QCD-26)
+!raw/.gitkeep
+!frames/.gitkeep
+!blurred_preview/
+!blurred_preview/.gitkeep

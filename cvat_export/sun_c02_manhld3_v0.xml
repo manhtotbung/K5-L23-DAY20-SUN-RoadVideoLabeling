@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <name>sun_c02</name>
+      <size>20</size>
+      <mode>interpolation</mode>
+      <original_size>
+        <width>1280</width>
+        <height>720</height>
+      </original_size>
+    </task>
+  </meta>
+  <track id="1" label="drivable" source="auto">
+    <polygon frame="0" outside="0" occluded="0" keyframe="1" points="6.00,716.00;6.00,543.00;146.00,503.00;261.00,506.00;501.00,618.00;746.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="1" outside="0" occluded="0" keyframe="0" points="6.00,716.00;11.60,548.60;158.50,504.60;273.50,507.50;501.00,616.80;738.50,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="2" outside="0" occluded="0" keyframe="0" points="6.00,716.00;17.20,554.20;171.00,506.20;286.00,509.00;501.00,615.50;731.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="3" outside="0" occluded="0" keyframe="0" points="6.00,716.00;22.90,559.90;183.50,507.90;298.50,510.50;501.00,614.20;723.50,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="4" outside="0" occluded="0" keyframe="0" points="6.00,716.00;28.50,565.50;196.00,509.50;311.00,512.00;501.00,613.00;716.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="5" outside="0" occluded="0" keyframe="0" points="6.00,716.00;34.10,571.10;208.50,511.10;323.50,513.50;501.00,611.80;708.50,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="6" outside="0" occluded="0" keyframe="0" points="6.00,716.00;39.80,576.80;221.00,512.80;336.00,515.00;501.00,610.50;701.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="7" outside="0" occluded="0" keyframe="0" points="6.00,716.00;45.40,582.40;233.50,514.40;348.50,516.50;501.00,609.20;693.50,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="8" outside="0" occluded="0" keyframe="1" points="6.00,716.00;51.00,588.00;246.00,516.00;361.00,518.00;501.00,608.00;686.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="9" outside="0" occluded="0" keyframe="0" points="6.00,716.00;60.30,591.60;261.00,518.40;376.70,519.70;514.60,609.10;681.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="10" outside="0" occluded="0" keyframe="0" points="6.00,716.00;69.60,595.10;276.00,520.90;392.40,521.40;528.10,610.30;676.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="11" outside="0" occluded="0" keyframe="0" points="6.00,716.00;78.90,598.70;291.00,523.30;408.10,523.10;541.70,611.40;671.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="12" outside="0" occluded="0" keyframe="0" points="6.00,716.00;88.10,602.30;306.00,525.70;423.90,524.90;555.30,612.60;666.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="13" outside="0" occluded="0" keyframe="0" points="6.00,716.00;97.40,605.90;321.00,528.10;439.60,526.60;568.90,613.70;661.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="14" outside="0" occluded="0" keyframe="0" points="6.00,716.00;106.70,609.40;336.00,530.60;455.30,528.30;582.40,614.90;656.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="15" outside="0" occluded="0" keyframe="1" points="6.00,716.00;116.00,613.00;351.00,533.00;471.00,530.00;596.00,616.00;651.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="16" outside="0" occluded="0" keyframe="0" points="6.00,716.00;124.80,618.00;362.20,534.80;482.20,532.00;601.00,617.80;658.50,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="17" outside="0" occluded="0" keyframe="0" points="6.00,716.00;133.50,623.00;373.50,536.50;493.50,534.00;606.00,619.50;666.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="18" outside="0" occluded="0" keyframe="0" points="6.00,716.00;142.20,628.00;384.80,538.20;504.80,536.00;611.00,621.20;673.50,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="19" outside="0" occluded="0" keyframe="1" points="6.00,716.00;151.00,633.00;396.00,540.00;516.00,538.00;616.00,623.00;681.00,716.00">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+  </track>
+  <track id="2" label="traffic_sign" source="auto">
+    <box frame="0" outside="0" occluded="1" keyframe="1" xtl="1012.00" ytl="165.00" xbr="1068.00" ybr="212.00">
+      <attribute name="group">other</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="edge_zone">false</attribute>
+    </box>
+    <box frame="1" outside="0" occluded="1" keyframe="0" xtl="1023.50" ytl="138.50" xbr="1085.00" ybr="187.00">
+      <attribute name="group">other</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="edge_zone">false</attribute>
+    </box>
+    <box frame="2" outside="0" occluded="0" keyframe="1" xtl="1035.00" ytl="112.00" xbr="1102.00" ybr="162.00">
+      <attribute name="group">other</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="edge_zone">false</attribute>
+    </box>
+    <box frame="3" outside="0" occluded="0" keyframe="1" xtl="1110.00" ytl="78.00" xbr="1185.00" ybr="130.00">
+      <attribute name="group">other</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="edge_zone">false</attribute>
+    </box>
+    <box frame="4" outside="1" occluded="0" keyframe="1" xtl="1110.00" ytl="78.00" xbr="1185.00" ybr="130.00" />
+  </track>
+</annotations>

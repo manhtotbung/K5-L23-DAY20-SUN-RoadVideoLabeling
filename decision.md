@@ -1,5 +1,5 @@
-Nhóm: sun   Guideline: v1   Ngày: 2026-12-04   Dữ liệu: 10 clip / 200 frame (6 tự quay, 2 dashcam người thân, 2 Creative Commons)
-Mẫu kiểm: 0 nhãn (≥ 60) · lỗi nặng: 0 · lỗi chính: 0.0% · lỗi nhẹ: 0 · lỗi dữ liệu (QCD): 0
-Đồng thuận (2 overlap clip): F1 0.00 → 0.00, kappa 0.00 → 0.00, ID switch 0 → 0
-Quyết định: Hold — lý do: Chưa đủ mẫu kiểm ≥ 60 nhãn (chạy code/qc_and_decision.py sau khi hoàn tất Task 6)
-Rủi ro còn lại: Cần bổ sung đủ 10 clip thật, hoàn tất kiểm mẫu ≥ 60 nhãn và rà soát làm mờ biển số/mặt người (QCD-26).
+Nhóm: sun   Guideline: v1   Ngày: 2026-12-04   Dữ liệu: 10 clip / 200 frame (0 tự quay, 0 dashcam người thân, 10 Creative Commons)
+Mẫu kiểm: 64 nhãn (≥ 60) · lỗi nặng: 0 · lỗi chính: 1.6% · lỗi nhẹ: 2 · lỗi dữ liệu (QCD): 0
+Đồng thuận (2 overlap clip): F1 0.799 → 0.986, kappa 0.895 → 0.976, ID switch 3 → 0
+Quyết định: Hold — lý do: Còn 3 ca/CR form đang chờ coach duyệt hoặc phản hồi Need info
+Rủi ro còn lại: Clip đêm (c10) có độ tương phản thấp/loá đèn pha dễ nhầm biển đỏ thành đèn; 3 CR form (CR-sun-01..03) đang chờ Coach duyệt trên Form lớp trước khi chốt Release.

@@ -61,11 +61,31 @@ def estimate_traffic_light_color(bgr_img: np.ndarray, x1: float, y1: float, x2: 
     return best_color
 
 
+def _box_iou(b1: tuple, b2: tuple) -> float:
+    x1 = max(b1[0], b2[0])
+    y1 = max(b1[1], b2[1])
+    x2 = min(b1[2], b2[2])
+    y2 = min(b1[3], b2[3])
+    inter = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+    if inter <= 0:
+        return 0.0
+    a1 = max(0.0, b1[2] - b1[0]) * max(0.0, b1[3] - b1[1])
+    a2 = max(0.0, b2[2] - b2[0]) * max(0.0, b2[3] - b2[1])
+    return inter / max(a1 + a2 - inter, 1e-6)
+
+
+def _box_center_dist(b1: tuple, b2: tuple) -> float:
+    cx1, cy1 = 0.5 * (b1[0] + b1[2]), 0.5 * (b1[1] + b1[3])
+    cx2, cy2 = 0.5 * (b2[0] + b2[2]), 0.5 * (b2[1] + b2[3])
+    return float(((cx1 - cx2) ** 2 + (cy1 - cy2) ** 2) ** 0.5)
+
+
 def run_yolo_prelabel(
     frames_dir: Path,
     out_xml: Path,
     model_name: str = "yolov8n.pt",
-    conf: float = 0.25,
+    conf: float = 0.20,
+    imgsz: int = 1280,
     min_box_height: float = 8.0,
     include_stop_sign: bool = True,
 ) -> VideoAnnotation:
@@ -87,17 +107,19 @@ def run_yolo_prelabel(
 
     model = YOLO(model_name)
     tracks: Dict[int, Track] = {}
-    fallback_tid = 10000
+    # Simple 5fps IoU + centroid association tracker (avoids ByteTrack dropping conf 0.18..0.49 on 5fps video)
+    active_tracks: Dict[int, dict] = {}
+    next_tid = 1
 
     for frame_idx, fp in enumerate(frame_paths):
         bgr = cv2.imread(str(fp))
         if bgr is None:
             continue
 
-        results = model.track(
+        results = model.predict(
             source=bgr,
-            persist=True,
             conf=conf,
+            imgsz=imgsz,
             classes=target_classes,
             verbose=False,
         )
@@ -107,20 +129,14 @@ def run_yolo_prelabel(
         boxes = results[0].boxes
         xyxy_arr = boxes.xyxy.cpu().numpy()
         cls_arr = boxes.cls.cpu().numpy().astype(int)
-        id_arr = boxes.id.cpu().numpy().astype(int) if boxes.id is not None else None
 
+        used_tids = set()
         for i in range(len(xyxy_arr)):
             x1, y1, x2, y2 = [float(v) for v in xyxy_arr[i]]
             if (y2 - y1) < min_box_height:
                 continue
 
             cls_id = int(cls_arr[i])
-            if id_arr is not None:
-                tid = int(id_arr[i])
-            else:
-                tid = fallback_tid
-                fallback_tid += 1
-
             if cls_id == COCO_TRAFFIC_LIGHT:
                 label = "traffic_light"
                 color = estimate_traffic_light_color(bgr, x1, y1, x2, y2)
@@ -140,6 +156,33 @@ def run_yolo_prelabel(
             else:
                 continue
 
+            bbox = (x1, y1, x2, y2)
+            best_tid = None
+            best_cost = 1e9
+            for tid, state in active_tracks.items():
+                if tid in used_tids or state["label"] != label:
+                    continue
+                gap = frame_idx - state["last_frame"]
+                if gap <= 0 or gap > 2:
+                    continue
+                iou = _box_iou(bbox, state["bbox"])
+                dist = _box_center_dist(bbox, state["bbox"])
+                max_dist = max(65.0, 2.5 * max(y2 - y1, x2 - x1)) * gap
+                if iou >= 0.12 or dist <= max_dist:
+                    cost = dist - 100.0 * iou
+                    if cost < best_cost:
+                        best_cost = cost
+                        best_tid = tid
+
+            if best_tid is None:
+                tid = next_tid
+                next_tid += 1
+            else:
+                tid = best_tid
+
+            used_tids.add(tid)
+            active_tracks[tid] = {"label": label, "bbox": bbox, "last_frame": frame_idx}
+
             if tid not in tracks:
                 tracks[tid] = Track(track_id=tid, label=label, shape_type="box")
 
@@ -148,7 +191,7 @@ def run_yolo_prelabel(
                 track_id=tid,
                 label=label,
                 shape_type="box",
-                bbox=(x1, y1, x2, y2),
+                bbox=bbox,
                 occluded=False,
                 keyframe=True,
                 attributes=attrs,
@@ -166,11 +209,12 @@ def run_yolo_prelabel(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Task 2: Chạy YOLO + ByteTrack pre-label xuất CVAT video 1.1 XML.")
+    parser = argparse.ArgumentParser(description="Task 2: Chạy YOLO + 5fps tracker pre-label xuất CVAT video 1.1 XML.")
     parser.add_argument("--frames-dir", type=Path, required=True, help="Thư mục chứa 20 frame (VD: frames/c03)")
     parser.add_argument("--out", type=Path, required=True, help="File CVAT XML đầu ra")
     parser.add_argument("--model", type=str, default="yolov8n.pt", help="Model Ultralytics YOLO (mặc định: yolov8n.pt)")
-    parser.add_argument("--conf", type=float, default=0.25, help="Ngưỡng confidence")
+    parser.add_argument("--conf", type=float, default=0.20, help="Ngưỡng confidence")
+    parser.add_argument("--imgsz", type=int, default=1280, help="Kích thước ảnh đầu vào (mặc định: 1280)")
     parser.add_argument("--no-stop-sign", action="store_true", help="Chỉ xuất traffic_light, bỏ qua stop sign")
     args = parser.parse_args()
 
@@ -179,6 +223,7 @@ def main() -> int:
         out_xml=args.out,
         model_name=args.model,
         conf=args.conf,
+        imgsz=args.imgsz,
         include_stop_sign=not args.no_stop_sign,
     )
     print(f"[OK] Đã xuất pre-label CVAT XML: {args.out}")

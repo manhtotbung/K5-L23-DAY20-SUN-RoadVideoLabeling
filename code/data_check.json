@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "summary": {
+    "total_clips": 10,
+    "total_frames": 200,
+    "source_counts": {
+      "creative_commons": 10
+    },
+    "scene_counts": {
+      "giao_lo_co_den": 3,
+      "hem_vach_mo": 2,
+      "vach_ro": 3,
+      "nhieu_bien": 2
+    },
+    "overlap_clips": [
+      "c01",
+      "c02"
+    ],
+    "night_or_rain_clips": 1,
+    "qcd25_count": 0,
+    "qcd27_count": 0
+  },
+  "findings": []
+}

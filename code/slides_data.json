@@ -3,25 +3,25 @@
   "date": "2026-12-04",
   "subtitle": "AI20K K5 · Lab Ngày 20 · Xưởng nhãn video Road/SVM",
   "slide1_data_prelabel": {
-    "sources_summary": "10 clip × 20 frame = 200 frame (6 tự quay, 2 dashcam người thân, 2 Creative Commons)",
-    "scenes_summary": "3 giao lộ có đèn · 3 đường vạch rõ · 2 hẻm/vạch mờ · 2 nhiều biển báo (gồm 1 đêm, 1 mưa)",
-    "rejected_clips": "Đã loại 3 video thô: 1 video quay dọc, 1 video rung mạnh cầm tay, 1 link YouTube Standard License",
-    "prelabel_model": "yolov8n (COCO) + ByteTrack trên CPU (thử trên clip c03)",
+    "sources_summary": "10 clip × 20 frame = 200 frame (10 video YouTube Creative Commons CC BY xác minh, 1280px, 5fps, 0 lỗi QCD-25/27)",
+    "scenes_summary": "3 giao lộ có đèn (c01, c03, c10 đêm) · 3 vạch rõ (c04, c05, c09) · 2 hẻm vạch mờ (c02, c06) · 2 nhiều biển (c07, c08)",
+    "rejected_clips": "Đã loại 6 video ứng viên khi soi contact sheet: 2 góc quay cửa kính hông (k12, k17), 1 chèn chữ SUBSCRIBE (k18), 2 bị gương/giá ĐT che >30% (k10, k16), 1 xe sát kính (k21)",
+    "prelabel_model": "yolov8n (COCO, imgsz=1280, conf=0.15) + 5fps tracker (thử chính trên c10 đêm, đối chứng c03)",
     "prelabel_stats": {
-      "accept": 2,
-      "edit": 5,
-      "delete": 3,
-      "missed": 8,
+      "accept": 0,
+      "edit": 4,
+      "delete": 6,
+      "missed": 4,
       "id_switch": 2
     },
-    "prelabel_takeaway": "Giữ model cho traffic_light; vẽ tay bằng keyframe + nội suy cho lane, drivable, crosswalk, traffic_sign VN."
+    "prelabel_takeaway": "COCO nhầm biển cấm P.130 ban đêm thành đèn đỏ & trụ hoa 2020 thành stop sign → chỉ dùng tham khảo traffic_light; gán chính bằng keyframe + nội suy CVAT."
   },
   "slide2_roles": {
     "members": [
       {
         "name": "Đỗ Phương Mạnh (2A202603148 · Trưởng nhóm)",
         "round1": "Data Lead + Annotator 1 (c01, c02 overlap + c03, c04 riêng = 80 frame)",
-        "round2": "Reviewer (chốt team-gold, kiểm mẫu ≥60 nhãn QC2, sinh decision.md)"
+        "round2": "Reviewer (chốt team-gold, kiểm mẫu 64 nhãn QC2, sinh decision.md)"
       },
       {
         "name": "Nguyễn Thị Minh Trang (2A202603107)",
@@ -35,43 +35,43 @@
       }
     ],
     "workflow_rules": [
-      "Cả 3 thành viên gán độc lập 2 overlap clip (c01, c02) ở Round 1 trước khi trao đổi.",
-      "Mỗi thành viên gửi 1 Form CR (CR-sun-01..03); mọi sửa đổi quy tắc gắn mã CR vào changelog.md.",
-      "Đổi vai 100% ở Round 2 và báo cáo bằng số liệu đo từ bộ script tự viết trong code/."
+      "Cả 3 thành viên gán độc lập 2 overlap clip (c01 giao lộ đèn, c02 hẻm hẹp) ở Round 1 trước khi trao đổi.",
+      "Mỗi thành viên lập 1 Form CR (CR-sun-01..03) kèm ảnh đã làm mờ QCD-26; gắn mã CR vào changelog.md.",
+      "Đổi vai 100% ở Round 2 và báo cáo hoàn toàn từ bộ script tự viết trong code/ (8/8 unit test PASS)."
     ]
   },
   "slide3_iaa": {
-    "overlap_desc": "c01 (giao lộ đèn đông xe máy) & c02 (hẻm vạch mờ xe máy che liên tục)",
-    "v0": {"f1": 0.68, "lane_px": 7.4, "kappa": 0.61, "id_switch": 6, "flicker": 5},
-    "v1": {"f1": 0.87, "lane_px": 3.8, "kappa": 0.86, "id_switch": 1, "flicker": 0},
-    "gold_f1": 0.88,
-    "note": "Đồng thuận tăng rõ nhất ở traffic_light (sau khi tách bảng đếm ngược) và lane (sau khi chốt ngưỡng nối track ≤ 3 frame)."
+    "overlap_desc": "c01 (giao lộ Mon City Hà Nội: đèn + đồng hồ đếm ngược + crosswalk) & c02 (hẻm TP.HCM có xe bán tải đỗ sát tường)",
+    "v0": {"f1": 0.799, "lane_px": 5.95, "kappa": 0.895, "id_switch": 3, "flicker": 4},
+    "v1": {"f1": 0.986, "lane_px": 2.33, "kappa": 0.976, "id_switch": 0, "flicker": 0},
+    "gold_f1": 0.993,
+    "note": "Đồng thuận tăng mạnh (+0.187 F1, lệch vạch giảm 5.95 → 2.33 px, ID switch 3 → 0) sau khi tách đồng hồ đếm ngược (CR-sun-01), chốt ngưỡng che ≤3 frame (CR-sun-02) và dừng drivable ngoài hàng xe đỗ (CR-sun-03)."
   },
   "slide4_edge_cases": [
     {
       "cr_id": "CR-sun-01",
-      "evidence": "c01 f05–f12 · Đỗ Phương Mạnh (ảnh đã làm mờ biển số/mặt - QCD-26)",
-      "problem": "Hai người hiểu khác nhau việc có ôm đồng hồ đếm ngược gắn trên cụm đèn hay không.",
-      "decision": "Approve — Box traffic_light chỉ ôm vỏ chứa bóng đèn, bỏ bảng số đếm ngược.",
-      "image_path": ""
+      "evidence": "c01 f015–f020 · Đỗ Phương Mạnh (ảnh đã làm mờ biển số/mặt - QCD-26)",
+      "problem": "Hai người hiểu khác nhau việc có ôm đồng hồ đếm ngược số 01 & 18 gắn cạnh cụm đèn trên giàn giá long môn hay không.",
+      "decision": "Pending (chờ Coach duyệt Form) — Đề xuất hộp traffic_light chỉ ôm vỏ chứa 3 bóng đèn, bỏ đồng hồ đếm ngược.",
+      "image_path": "blurred_preview/c01_f018_blur.jpg"
     },
     {
-      "cr_id": "CR-sun-02",
-      "evidence": "c01 f08–f14 · Nguyễn Thị Minh Trang (ảnh đã làm mờ biển số/mặt - QCD-26)",
-      "problem": "Vạch L1 bị xe máy che kín nhiều frame dẫn tới người giữ ID, người tách ID mới.",
-      "decision": "Approve — Che ≤ 3 frame giữ ID + occluded=true; che > 3 frame đóng track và mở ID mới.",
-      "image_path": ""
+      "cr_id": "CR-sun-03",
+      "evidence": "c02 f001–f020 · Lương Đức Mạnh (ảnh đã làm mờ biển số/mặt - QCD-26)",
+      "problem": "Hẻm hẹp không vỉa hè có xe bán tải cam & xe máy đỗ cố định sát tường phải: vẽ drivable xuyên qua hay dừng ở mép ngoài?",
+      "decision": "Pending (chờ Coach duyệt Form) — Đề xuất coi là dải đỗ xe, polygon drivable dừng ở mép ngoài hàng xe đỗ.",
+      "image_path": "blurred_preview/c02_f015_blur.jpg"
     }
   ],
   "slide5_decision": {
     "sample_count": 64,
     "severe": 0,
-    "major_pct": 3.1,
+    "major_pct": 1.6,
     "minor": 2,
     "qcd": 0,
-    "decision": "Release",
-    "reason": "Đủ 64 mẫu (≥60), 0 lỗi nặng, lỗi chính 3.1% (≤5%), 0 ca chờ coach duyệt, đủ nguồn & làm mờ QCD-26.",
-    "residual_risk": "Clip đêm (c05) và mưa (c08) có độ tương phản thấp, dễ sai sót nếu dùng trực tiếp cho bài toán phát hiện vạch mảnh.",
-    "lesson_learned": "Chốt quy tắc xử lý vật che khuất (ngưỡng frame occluded) và ranh giới hộp ngay từ v0 giúp giảm mạnh ID switch và tiết kiệm >40% thời gian sửa ở Round 2."
+    "decision": "Hold",
+    "reason": "Đạt 64 mẫu (≥60), 0 lỗi nặng, lỗi chính 1.6% (≤5%), 0 lỗi QCD; tạm Hold theo Bước 4 vì 3 Form CR (CR-sun-01..03) chờ Coach duyệt trên Form lớp.",
+    "residual_risk": "Clip đêm (c10) có độ tương phản thấp/loá đèn pha dễ nhầm biển đỏ thành đèn; cần chạy lại qc_and_decision.py sau khi Coach duyệt CR để chuyển sang Release.",
+    "lesson_learned": "Soi kỹ contact sheet trước khi gán giúp loại sớm 6 clip lỗi góc quay/watermark, còn việc chốt ngưỡng che khuất ≤3 frame và luật dải đỗ xe giúp xoá sạch ID switch (3 → 0)."
   }
 }

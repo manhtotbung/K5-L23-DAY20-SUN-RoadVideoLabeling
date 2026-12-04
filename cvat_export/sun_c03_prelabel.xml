@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <name>c03</name>
+      <size>20</size>
+      <mode>interpolation</mode>
+      <original_size>
+        <width>1280</width>
+        <height>720</height>
+      </original_size>
+    </task>
+  </meta>
+  <track id="1" label="traffic_light" source="auto">
+    <box frame="2" outside="0" occluded="0" keyframe="1" xtl="1003.35" ytl="318.49" xbr="1020.57" ybr="364.58">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="edge_zone">false</attribute>
+    </box>
+    <box frame="3" outside="0" occluded="0" keyframe="1" xtl="1000.43" ytl="319.94" xbr="1019.34" ybr="374.92">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="edge_zone">false</attribute>
+    </box>
+    <box frame="4" outside="1" occluded="0" keyframe="1" xtl="1000.43" ytl="319.94" xbr="1019.34" ybr="374.92" />
+  </track>
+  <track id="2" label="traffic_light" source="auto">
+    <box frame="7" outside="0" occluded="0" keyframe="1" xtl="1006.62" ytl="326.87" xbr="1026.39" ybr="388.58">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="edge_zone">false</attribute>
+    </box>
+    <box frame="8" outside="1" occluded="0" keyframe="1" xtl="1006.62" ytl="326.87" xbr="1026.39" ybr="388.58" />
+  </track>
+  <track id="3" label="traffic_sign" source="auto">
+    <box frame="16" outside="0" occluded="0" keyframe="1" xtl="0.05" ytl="1.21" xbr="186.98" ybr="237.09">
+      <attribute name="group">prohibitory</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="edge_zone">false</attribute>
+    </box>
+    <box frame="17" outside="0" occluded="0" keyframe="1" xtl="0.04" ytl="1.51" xbr="267.97" ybr="233.60">
+      <attribute name="group">prohibitory</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="edge_zone">false</attribute>
+    </box>
+    <box frame="18" outside="0" occluded="0" keyframe="1" xtl="0.00" ytl="1.78" xbr="334.60" ybr="231.26">
+      <attribute name="group">prohibitory</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="edge_zone">false</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" xtl="27.33" ytl="1.51" xbr="397.46" ybr="224.87">
+      <attribute name="group">prohibitory</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="edge_zone">false</attribute>
+    </box>
+  </track>
+  <track id="4" label="traffic_light" source="auto">
+    <box frame="18" outside="0" occluded="0" keyframe="1" xtl="0.00" ytl="0.71" xbr="337.18" ybr="624.22">
+      <attribute name="color">red</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="edge_zone">false</attribute>
+    </box>
+    <box frame="19" outside="1" occluded="0" keyframe="1" xtl="0.00" ytl="0.71" xbr="337.18" ybr="624.22" />
+  </track>
+</annotations>

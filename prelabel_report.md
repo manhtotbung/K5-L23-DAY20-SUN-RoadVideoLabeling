@@ -1,26 +1,39 @@
 # Đánh giá Pre-label (Task 2)
 
-> Chạy `python code/eval_prelabel.py ...` để tự động cập nhật bảng số liệu thực tế của nhóm.
+- **Clip thử nghiệm:** `c10`
+- **Model đã chọn:** `yolov8n (COCO, imgsz=1280, conf=0.15) + 5fps tracker`
+- **Phạm vi đếm:** 10 track đầu tiên (tổng pre-label: 15 track; tổng sau sửa: 7 track)
 
-- **Clip thử nghiệm:** `c03` (20 frame, giao lộ có đèn)
-- **Model đã chọn:** `yolov8n` (pre-trained COCO + ByteTrack tracker, chạy CPU)
-- **Áp dụng cho lớp:** `traffic_light` (COCO `traffic light` + heuristic màu HSV), `traffic_sign` (COCO `stop sign` → chỉ một phần nhỏ biển Việt Nam)
+## 1. Bảng đếm giữ / sửa / xoá / bỏ sót
 
-## 1. Bảng đếm trên 10 track đầu tiên
-
-| Hạng mục | Số lượng | Tỉ lệ (%) | Ghi chú |
+| Hạng mục | Số track | Tỉ lệ (%) | Diễn giải |
 | --- | ---: | ---: | --- |
-| **Giữ (Accept)** | 0 | 0.0% | *(Cập nhật sau khi chạy `eval_prelabel.py`)* |
-| **Sửa (Edit)** | 0 | 0.0% | |
-| **Xoá (Delete)** | 0 | 0.0% | |
-| **Bỏ sót (Missed)** | 0 | — | Track người phải vẽ thêm |
-| **ID switch trước khi sửa** | 0 | — | Số lần đổi ID trên cùng vật |
+| **Giữ (Accept)** | 0 | 0.0% | Đúng nhãn, thuộc tính và hình sát (không cần sửa) |
+| **Sửa (Edit)** | 4 | 40.0% | Phải chỉnh lại khung, thuộc tính hoặc số frame |
+| **Xoá (Delete)** | 6 | 60.0% | Nhãn sai / thừa (đèn quảng cáo, đếm ngược, biển giả) |
+| **Bỏ sót (Missed)** | 4 | — | Theo lớp: `drivable`: 1, `lane`: 2, `traffic_sign`: 1 |
+| **ID switch trước khi sửa** | 2 | — | Số lần tracker đổi ID trên cùng 1 vật |
 
-## 2. Ba chỗ model bỏ sót / sai điển hình trên cảnh Việt Nam
-1. **Lớp phần tử mặt đường (`lane`, `drivable`, `crosswalk`):** Model detection COCO hoàn toàn không dự đoán được vạch làn, vùng xe chạy và vạch ngựa vằn.
-2. **Hệ thống biển báo Việt Nam (QCVN 41):** COCO chỉ có lớp `stop sign`, bỏ sót toàn bộ biển cấm xe/cấm đỗ, biển hiệu lệnh, biển cảnh báo, biển chỉ dẫn và biển phụ Việt Nam.
-3. **Màu đèn & đèn đếm ngược:** Model không dự đoán màu đèn (`red/yellow/green/off`), dễ bắt nhầm bảng đếm ngược hoặc đèn quảng cáo/đèn hậu xe thành `traffic_light`.
+## 2. Chi tiết từng track pre-label được đánh giá
 
-## 3. Quyết định Pre-label cho Round 1
-- Dùng `yolov8n` làm pre-label **chỉ cho `traffic_light`** (giảm thao tác vẽ hộp ban đầu), tắt hoặc lọc bỏ `stop sign` sai; các lớp `lane`, `drivable`, `crosswalk`, `traffic_sign` vẽ bằng **keyframe + nội suy (interpolation)** trong CVAT.
-- Ghi nhớ nguyên tắc: không giữ nguyên pre-label mà không kiểm kỹ từng track (tỉ lệ sửa = 0 là dấu hiệu cảnh báo chưa kiểm tra).
+| Pre Track ID | Lớp | Khớp Edited Track | Phân loại |
+| ---: | --- | ---: | --- |
+| 1 | `traffic_sign` | 4 | **edit** |
+| 2 | `traffic_light` | — | **delete** |
+| 3 | `traffic_light` | 5 | **edit** |
+| 4 | `traffic_sign` | 4 | **edit** |
+| 5 | `traffic_light` | — | **delete** |
+| 6 | `traffic_light` | — | **delete** |
+| 7 | `traffic_light` | — | **delete** |
+| 8 | `traffic_light` | — | **delete** |
+| 9 | `traffic_light` | 5 | **edit** |
+| 10 | `traffic_light` | — | **delete** |
+
+## 3. Ba chỗ model bỏ sót / sai điển hình trên cảnh Việt Nam
+1. **Bỏ sót toàn bộ phần tử mặt đường (`lane`, `drivable`, `crosswalk`):** Model `yolov8n` học trên COCO không có lớp vạch làn, mặt đường hay vạch ngựa vằn (`c10` bỏ sót 1 `drivable`, 2 `lane`, 1 biển chỉ dẫn xanh `traffic_sign`).
+2. **Nhầm biển cấm đỏ-xanh Việt Nam thành đèn giao thông ban đêm & ID switch (`c10`):** Biển cấm dừng đỗ `P.130` bên phải bị nhận nhầm thành `traffic_light` màu đỏ ở các track `#2, #7, #8` (3/6 track phải xoá), đồng thời bị đứt ID giữa track `#1` (`f00–f02`) và `#4` (`f05–f06`) → 2 ID switch trên 10 track đầu.
+3. **Nhiễu đèn đường/biển trang trí & sai màu HSV (`c10`, đối chứng phụ `c03`):** Ban đêm ở `c10`, đèn toà nhà/đèn đường gây 3 track giả (`#5, #6, #10`) và heuristic HSV đọc đèn đỏ thành `yellow`; kiểm thử đối chứng trên `c03` (4 track) cho thấy COCO còn nhận nhầm trụ hoa trang trí `"2020"` vòng xoay thành `stop sign` và `traffic_light`.
+
+## 4. Chốt Pre-label cho Round 1
+- Giữ `yolov8n (COCO, imgsz=1280, conf=0.15) + 5fps tracker` làm pre-label **tham khảo phụ** cho `traffic_light` ở cảnh ban ngày giao lộ lớn (`c01` có 24 track ứng viên, nhưng ban đêm `c10` chỉ đạt 40.0% giữ+sửa hữu ích và 60.0% phải xoá).
+- Toàn bộ 5 lớp (`lane`, `drivable`, `crosswalk`, `traffic_sign`, và tinh chỉnh `traffic_light`) được gán bằng **keyframe + nội suy (interpolation)** trong CVAT để bảo đảm không nhiễm lỗi từ model nước ngoài.

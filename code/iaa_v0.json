@@ -1,0 +1,652 @@
+{
+  "micro_f1": 0.7992,
+  "macro_f1": 0.8565,
+  "per_class": {
+    "crosswalk": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "drivable": {
+      "tp": 89,
+      "fp": 31,
+      "fn": 31,
+      "precision": 0.7417,
+      "recall": 0.7417,
+      "f1": 0.7417
+    },
+    "lane": {
+      "tp": 54,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.9474,
+      "recall": 0.9474,
+      "f1": 0.9474
+    },
+    "traffic_light": {
+      "tp": 126,
+      "fp": 54,
+      "fn": 54,
+      "precision": 0.7,
+      "recall": 0.7,
+      "f1": 0.7
+    },
+    "traffic_sign": {
+      "tp": 109,
+      "fp": 13,
+      "fn": 13,
+      "precision": 0.8934,
+      "recall": 0.8934,
+      "f1": 0.8934
+    }
+  },
+  "mean_lane_dev_px": 5.95,
+  "mean_kappa": 0.8954,
+  "kappa_by_attr": {
+    "crosswalk.occluded": 1.0,
+    "drivable.area_type": 1.0,
+    "drivable.occluded": 1.0,
+    "lane.color": 1.0,
+    "lane.kind": 1.0,
+    "lane.occluded": 1.0,
+    "lane.position": 1.0,
+    "lane.style": 1.0,
+    "traffic_light.color": 0.9833,
+    "traffic_light.edge_zone": 1.0,
+    "traffic_light.facing": 0.3333,
+    "traffic_light.occluded": 1.0,
+    "traffic_light.type": 1.0,
+    "traffic_sign.edge_zone": 1.0,
+    "traffic_sign.facing": 1.0,
+    "traffic_sign.group": 0.428,
+    "traffic_sign.occluded": 1.0
+  },
+  "id_switches": 3,
+  "flicker_total": 4,
+  "top3_lowest": [
+    "Thuộc tính `traffic_light.facing`: Cohen's kappa = 0.333",
+    "Thuộc tính `traffic_sign.group`: Cohen's kappa = 0.428",
+    "Lớp `traffic_light`: F1 = 0.700 (TP=126, FP=54, FN=54)"
+  ],
+  "clips": {
+    "c01": {
+      "frames_evaluated": 20,
+      "micro_f1": 0.7692,
+      "macro_f1": 0.8691,
+      "precision": 0.8029,
+      "recall": 0.7383,
+      "per_class": {
+        "crosswalk": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "drivable": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "lane": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.85,
+          "f1": 0.9189
+        },
+        "traffic_light": {
+          "tp": 33,
+          "fp": 27,
+          "fn": 27,
+          "precision": 0.55,
+          "recall": 0.55,
+          "f1": 0.55
+        },
+        "traffic_sign": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.7805,
+          "f1": 0.8767
+        }
+      },
+      "mean_lane_dev_px": 8.93,
+      "lane_within_5px_pct": 0.0,
+      "mean_kappa": 0.8611,
+      "kappa_by_attr": {
+        "crosswalk.occluded": {
+          "n": 8,
+          "kappa": 1.0
+        },
+        "drivable.area_type": {
+          "n": 20,
+          "kappa": 1.0
+        },
+        "drivable.occluded": {
+          "n": 20,
+          "kappa": 1.0
+        },
+        "lane.color": {
+          "n": 17,
+          "kappa": 1.0
+        },
+        "lane.kind": {
+          "n": 17,
+          "kappa": 1.0
+        },
+        "lane.occluded": {
+          "n": 17,
+          "kappa": 1.0
+        },
+        "lane.position": {
+          "n": 17,
+          "kappa": 1.0
+        },
+        "lane.style": {
+          "n": 17,
+          "kappa": 1.0
+        },
+        "traffic_light.color": {
+          "n": 33,
+          "kappa": 1.0
+        },
+        "traffic_light.edge_zone": {
+          "n": 33,
+          "kappa": 1.0
+        },
+        "traffic_light.facing": {
+          "n": 33,
+          "kappa": 0.0
+        },
+        "traffic_light.occluded": {
+          "n": 33,
+          "kappa": 1.0
+        },
+        "traffic_light.type": {
+          "n": 33,
+          "kappa": 1.0
+        },
+        "traffic_sign.edge_zone": {
+          "n": 32,
+          "kappa": 1.0
+        },
+        "traffic_sign.facing": {
+          "n": 32,
+          "kappa": 1.0
+        },
+        "traffic_sign.group": {
+          "n": 32,
+          "kappa": 0.3333
+        },
+        "traffic_sign.occluded": {
+          "n": 32,
+          "kappa": 1.0
+        }
+      },
+      "id_switches": 1,
+      "id_switches_a_to_b": 1,
+      "id_switches_b_to_a": 0,
+      "flicker_a": 1,
+      "flicker_b": 1,
+      "flicker_total": 2,
+      "flicker_events_a": [
+        {
+          "track_id": 8,
+          "label": "traffic_light",
+          "attribute": "color",
+          "frame": 12,
+          "detail": "Flicker 'color': quay lại 'green' sau 'unknown' tại frame 12"
+        }
+      ],
+      "flicker_events_b": [
+        {
+          "track_id": 7,
+          "label": "traffic_light",
+          "attribute": "color",
+          "frame": 13,
+          "detail": "Flicker 'color': quay lại 'red' sau 'yellow' tại frame 13"
+        }
+      ]
+    },
+    "c01_pair2": {
+      "frames_evaluated": 20,
+      "micro_f1": 0.8188,
+      "macro_f1": 0.91,
+      "precision": 0.8188,
+      "recall": 0.8188,
+      "per_class": {
+        "crosswalk": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "drivable": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "lane": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "traffic_light": {
+          "tp": 33,
+          "fp": 27,
+          "fn": 27,
+          "precision": 0.55,
+          "recall": 0.55,
+          "f1": 0.55
+        },
+        "traffic_sign": {
+          "tp": 41,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "mean_lane_dev_px": 4.31,
+      "lane_within_5px_pct": 100.0,
+      "mean_kappa": 0.9482,
+      "kappa_by_attr": {
+        "crosswalk.occluded": {
+          "n": 8,
+          "kappa": 1.0
+        },
+        "drivable.area_type": {
+          "n": 20,
+          "kappa": 1.0
+        },
+        "drivable.occluded": {
+          "n": 20,
+          "kappa": 1.0
+        },
+        "lane.color": {
+          "n": 20,
+          "kappa": 1.0
+        },
+        "lane.kind": {
+          "n": 20,
+          "kappa": 1.0
+        },
+        "lane.occluded": {
+          "n": 20,
+          "kappa": 1.0
+        },
+        "lane.position": {
+          "n": 20,
+          "kappa": 1.0
+        },
+        "lane.style": {
+          "n": 20,
+          "kappa": 1.0
+        },
+        "traffic_light.color": {
+          "n": 33,
+          "kappa": 1.0
+        },
+        "traffic_light.edge_zone": {
+          "n": 33,
+          "kappa": 1.0
+        },
+        "traffic_light.facing": {
+          "n": 33,
+          "kappa": 1.0
+        },
+        "traffic_light.occluded": {
+          "n": 33,
+          "kappa": 1.0
+        },
+        "traffic_light.type": {
+          "n": 33,
+          "kappa": 1.0
+        },
+        "traffic_sign.edge_zone": {
+          "n": 41,
+          "kappa": 1.0
+        },
+        "traffic_sign.facing": {
+          "n": 41,
+          "kappa": 1.0
+        },
+        "traffic_sign.group": {
+          "n": 41,
+          "kappa": 0.3788
+        },
+        "traffic_sign.occluded": {
+          "n": 41,
+          "kappa": 1.0
+        }
+      },
+      "id_switches": 0,
+      "id_switches_a_to_b": 0,
+      "id_switches_b_to_a": 0,
+      "flicker_a": 1,
+      "flicker_b": 0,
+      "flicker_total": 1,
+      "flicker_events_a": [
+        {
+          "track_id": 8,
+          "label": "traffic_light",
+          "attribute": "color",
+          "frame": 12,
+          "detail": "Flicker 'color': quay lại 'green' sau 'unknown' tại frame 12"
+        }
+      ],
+      "flicker_events_b": []
+    },
+    "c01_pair3": {
+      "frames_evaluated": 20,
+      "micro_f1": 0.958,
+      "macro_f1": 0.9591,
+      "precision": 0.9195,
+      "recall": 1.0,
+      "per_class": {
+        "crosswalk": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "drivable": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "lane": {
+          "tp": 17,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.85,
+          "recall": 1.0,
+          "f1": 0.9189
+        },
+        "traffic_light": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "traffic_sign": {
+          "tp": 32,
+          "fp": 9,
+          "fn": 0,
+          "precision": 0.7805,
+          "recall": 1.0,
+          "f1": 0.8767
+        }
+      },
+      "mean_lane_dev_px": 4.62,
+      "lane_within_5px_pct": 100.0,
+      "mean_kappa": 0.9125,
+      "kappa_by_attr": {
+        "crosswalk.occluded": {
+          "n": 8,
+          "kappa": 1.0
+        },
+        "drivable.area_type": {
+          "n": 20,
+          "kappa": 1.0
+        },
+        "drivable.occluded": {
+          "n": 20,
+          "kappa": 1.0
+        },
+        "lane.color": {
+          "n": 17,
+          "kappa": 1.0
+        },
+        "lane.kind": {
+          "n": 17,
+          "kappa": 1.0
+        },
+        "lane.occluded": {
+          "n": 17,
+          "kappa": 1.0
+        },
+        "lane.position": {
+          "n": 17,
+          "kappa": 1.0
+        },
+        "lane.style": {
+          "n": 17,
+          "kappa": 1.0
+        },
+        "traffic_light.color": {
+          "n": 60,
+          "kappa": 0.95
+        },
+        "traffic_light.edge_zone": {
+          "n": 60,
+          "kappa": 1.0
+        },
+        "traffic_light.facing": {
+          "n": 60,
+          "kappa": 0.0
+        },
+        "traffic_light.occluded": {
+          "n": 60,
+          "kappa": 1.0
+        },
+        "traffic_light.type": {
+          "n": 60,
+          "kappa": 1.0
+        },
+        "traffic_sign.edge_zone": {
+          "n": 32,
+          "kappa": 1.0
+        },
+        "traffic_sign.facing": {
+          "n": 32,
+          "kappa": 1.0
+        },
+        "traffic_sign.group": {
+          "n": 32,
+          "kappa": 1.0
+        },
+        "traffic_sign.occluded": {
+          "n": 32,
+          "kappa": 1.0
+        }
+      },
+      "id_switches": 2,
+      "id_switches_a_to_b": 1,
+      "id_switches_b_to_a": 1,
+      "flicker_a": 1,
+      "flicker_b": 0,
+      "flicker_total": 1,
+      "flicker_events_a": [
+        {
+          "track_id": 7,
+          "label": "traffic_light",
+          "attribute": "color",
+          "frame": 13,
+          "detail": "Flicker 'color': quay lại 'red' sau 'yellow' tại frame 13"
+        }
+      ],
+      "flicker_events_b": []
+    },
+    "c02": {
+      "frames_evaluated": 20,
+      "micro_f1": 0.1364,
+      "macro_f1": 0.075,
+      "precision": 0.15,
+      "recall": 0.125,
+      "per_class": {
+        "drivable": {
+          "tp": 3,
+          "fp": 17,
+          "fn": 17,
+          "precision": 0.15,
+          "recall": 0.15,
+          "f1": 0.15
+        },
+        "traffic_sign": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "mean_lane_dev_px": null,
+      "lane_within_5px_pct": null,
+      "mean_kappa": 1.0,
+      "kappa_by_attr": {
+        "drivable.area_type": {
+          "n": 3,
+          "kappa": 1.0
+        },
+        "drivable.occluded": {
+          "n": 3,
+          "kappa": 1.0
+        }
+      },
+      "id_switches": 0,
+      "id_switches_a_to_b": 0,
+      "id_switches_b_to_a": 0,
+      "flicker_a": 0,
+      "flicker_b": 0,
+      "flicker_total": 0,
+      "flicker_events_a": [],
+      "flicker_events_b": []
+    },
+    "c02_pair5": {
+      "frames_evaluated": 20,
+      "micro_f1": 0.4167,
+      "macro_f1": 0.65,
+      "precision": 0.4167,
+      "recall": 0.4167,
+      "per_class": {
+        "drivable": {
+          "tp": 6,
+          "fp": 14,
+          "fn": 14,
+          "precision": 0.3,
+          "recall": 0.3,
+          "f1": 0.3
+        },
+        "traffic_sign": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "mean_lane_dev_px": null,
+      "lane_within_5px_pct": null,
+      "mean_kappa": 0.75,
+      "kappa_by_attr": {
+        "drivable.area_type": {
+          "n": 6,
+          "kappa": 1.0
+        },
+        "drivable.occluded": {
+          "n": 6,
+          "kappa": 1.0
+        },
+        "traffic_sign.edge_zone": {
+          "n": 4,
+          "kappa": 1.0
+        },
+        "traffic_sign.facing": {
+          "n": 4,
+          "kappa": 1.0
+        },
+        "traffic_sign.group": {
+          "n": 4,
+          "kappa": 0.0
+        },
+        "traffic_sign.occluded": {
+          "n": 4,
+          "kappa": 1.0
+        }
+      },
+      "id_switches": 0,
+      "id_switches_a_to_b": 0,
+      "id_switches_b_to_a": 0,
+      "flicker_a": 0,
+      "flicker_b": 0,
+      "flicker_total": 0,
+      "flicker_events_a": [],
+      "flicker_events_b": []
+    },
+    "c02_pair6": {
+      "frames_evaluated": 20,
+      "micro_f1": 0.9091,
+      "macro_f1": 0.5,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "per_class": {
+        "drivable": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "traffic_sign": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "mean_lane_dev_px": null,
+      "lane_within_5px_pct": null,
+      "mean_kappa": 1.0,
+      "kappa_by_attr": {
+        "drivable.area_type": {
+          "n": 20,
+          "kappa": 1.0
+        },
+        "drivable.occluded": {
+          "n": 20,
+          "kappa": 1.0
+        }
+      },
+      "id_switches": 0,
+      "id_switches_a_to_b": 0,
+      "id_switches_b_to_a": 0,
+      "flicker_a": 0,
+      "flicker_b": 0,
+      "flicker_total": 0,
+      "flicker_events_a": [],
+      "flicker_events_b": []
+    }
+  }
+}

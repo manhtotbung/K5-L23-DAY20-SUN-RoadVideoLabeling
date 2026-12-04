@@ -71,7 +71,7 @@ def _inline_md(text: str, base_dir: Optional[Path] = None) -> str:
     return s
 
 
-def markdown_to_html(md_text: str, title: str, base_dir: Optional[Path] = None) -> str:
+def markdown_to_html(md_text: str, title: str, base_dir: Optional[Path] = None, compact: bool = False) -> str:
     """Chuyển đổi Markdown chuẩn (heading, list, table, code block, image, blockquote) sang HTML."""
     lines = md_text.splitlines()
     out = []
@@ -194,6 +194,21 @@ def markdown_to_html(md_text: str, title: str, base_dir: Optional[Path] = None) 
         out.append("<pre>" + html.escape("\n".join(code_buf)) + "</pre>")
 
     body = "\n".join(out)
+    if compact:
+        css_extra = """
+  @page { size: A4; margin: 7mm 10mm; }
+  body { font-size: 8.3pt; line-height: 1.28; }
+  h1 { font-size: 13pt; margin: 0 0 4px; padding-bottom: 2px; }
+  h2 { font-size: 9.8pt; margin: 6px 0 3px; }
+  p, li { margin: 1.5px 0; }
+  ul, ol { padding-left: 15px; margin: 2px 0; }
+  table { font-size: 7.9pt; margin: 3px 0; }
+  th, td { padding: 3px 5px; }
+  code { font-size: 7.8pt; padding: 0 3px; }
+  hr { margin: 4px 0; }
+"""
+    else:
+        css_extra = ""
     return f"""<!doctype html>
 <html lang="vi">
 <head>
@@ -215,6 +230,7 @@ def markdown_to_html(md_text: str, title: str, base_dir: Optional[Path] = None) 
   td {{ border: 1px solid #d5deec; padding: 5px 8px; vertical-align: top; }}
   img {{ max-width: 100%; max-height: 260px; object-fit: contain; }}
   hr {{ border: 0; border-top: 1px solid #d5deec; margin: 8px 0; }}
+  {css_extra}
 </style>
 </head>
 <body>{body}</body>
@@ -251,6 +267,7 @@ def main() -> int:
     group.add_argument("--md", type=Path, help="File Markdown (VD: guideline_v0.md)")
     group.add_argument("--html", type=Path, help="File HTML (VD: present.html)")
     parser.add_argument("--out", type=Path, required=True, help="File PDF đầu ra")
+    parser.add_argument("--one-page", action="store_true", help="Chế độ gọn 1 trang A4 (dùng cho guideline_v0/v1)")
     args = parser.parse_args()
 
     if args.html:
@@ -259,7 +276,7 @@ def main() -> int:
         return 0
 
     md_text = args.md.read_text(encoding="utf-8")
-    rendered = markdown_to_html(md_text, title=args.md.stem, base_dir=args.md.resolve().parent)
+    rendered = markdown_to_html(md_text, title=args.md.stem, base_dir=args.md.resolve().parent, compact=args.one_page)
     with tempfile.TemporaryDirectory() as tmp:
         tmp_html = Path(tmp) / f"{args.md.stem}.html"
         tmp_html.write_text(rendered, encoding="utf-8")

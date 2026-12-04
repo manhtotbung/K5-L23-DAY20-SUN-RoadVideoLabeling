@@ -29,15 +29,11 @@
 
 ## 2. Năm quy tắc bắt buộc cho chuỗi video (20 frame/clip)
 
-1. **Giữ nguyên Track ID suốt clip (QCV-21):** Mỗi vạch, biển, đèn, vùng qua đường chỉ mang **một ID duy nhất** từ lúc xuất hiện đến lúc ra khỏi khung hình; tuyệt đối không gộp hai vật khác nhau vào một ID.
-2. **Xử lý khi bị xe máy / ô tô / xe buýt che khuất (QCV-24):**
-   - Nếu vật bị che **≤ 3 frame liên tiếp** và chắc chắn là cùng một vật khi hiện lại → giữ nguyên ID cũ, nối qua chỗ che và bật cờ `occluded = true` ở các frame bị che.
-   - Nếu bị che **> 3 frame** hoặc không chắc là cùng vật → kết thúc track (`outside = 1`), mở track mới khi xuất hiện lại và ghi vào `edge_cases.csv`.
-3. **Vòng đời track (bắt đầu & kết thúc):** Tạo track ngay tại frame đầu tiên vật đạt ngưỡng nhìn thấy (đèn/biển cao ≥ 8 px, vạch nhận rõ); tắt `outside = 1` ngay frame đầu tiên vật rời hẳn khỏi khung hình.
-4. **Đổi thuộc tính theo thời gian — chống flicker (QCV-22):**
-   - Thuộc tính tĩnh (`traffic_sign.group`, `lane.color`, `lane.kind`, `traffic_light.type`) **không đổi** suốt clip trừ khi góc nhìn ban đầu quá mờ (`unknown` → rõ).
-   - Thuộc tính động (`traffic_light.color`, `lane.position` khi xe chuyển làn) **chỉ đổi đúng tại frame ngoài thực tế đổi**; cấm nhảy qua lại kiểu `red → green → red` giữa 2 frame liền nhau.
-5. **Dùng keyframe + nội suy, chống giật hình (QCV-23):** Vẽ chuẩn ở các keyframe (cách nhau 3–5 frame hoặc tại chỗ xe ngoặt/đèn đổi màu), để CVAT nội suy phần giữa rồi rà sửa frame lệch; hình vẽ không nhảy đột ngột > 10 px giữa hai frame liền nhau khi xe không ngoặt mạnh.
+1. **Giữ nguyên Track ID suốt clip (QCV-21):** Mỗi vạch, biển, đèn, vùng qua đường mang **một ID duy nhất** từ lúc xuất hiện đến lúc rời khung; không gộp 2 vật khác nhau vào 1 ID.
+2. **Xử lý khi bị xe máy / ô tô / xe buýt che khuất (QCV-24):** Che **≤ 3 frame liên tiếp** và chắc cùng vật → giữ nguyên ID, nối qua chỗ che và bật `occluded = true`; che **> 3 frame** hoặc không chắc → kết thúc track (`outside = 1`), mở ID mới và ghi vào `edge_cases.csv`.
+3. **Vòng đời track (bắt đầu & kết thúc):** Tạo track ngay tại frame đầu vật đạt ngưỡng (đèn/biển cao ≥ 8 px, vạch rõ); bật `outside = 1` ngay frame đầu vật rời khỏi khung hình.
+4. **Đổi thuộc tính theo thời gian — chống flicker (QCV-22):** Thuộc tính tĩnh (`group`, `lane.color`, `kind`, `type`) **không đổi** suốt clip (trừ `unknown` → rõ); thuộc tính động (`traffic_light.color`, `lane.position`) **chỉ đổi đúng frame ngoài thực tế đổi**, cấm nhảy qua lại kiểu `red → green → red`.
+5. **Dùng keyframe + nội suy, chống giật hình (QCV-23):** Vẽ chuẩn tại keyframe (3–5 frame/lần hoặc lúc ngoặt/đèn đổi màu), nội suy phần giữa rồi rà chỉnh; không để hình nhảy > 10 px giữa 2 frame liền nhau khi xe không di chuyển mạnh.
 
 ---
 

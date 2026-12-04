@@ -11,7 +11,7 @@
 | **Giữ (Accept)** | 0 | 0.0% | Đúng nhãn, thuộc tính và hình sát (không cần sửa) |
 | **Sửa (Edit)** | 4 | 40.0% | Phải chỉnh lại khung, thuộc tính hoặc số frame |
 | **Xoá (Delete)** | 6 | 60.0% | Nhãn sai / thừa (đèn quảng cáo, đếm ngược, biển giả) |
-| **Bỏ sót (Missed)** | 4 | — | Theo lớp: `drivable`: 1, `lane`: 2, `traffic_sign`: 1 |
+| **Bỏ sót (Missed)** | 4 | — | Không tính vào mẫu số 10 track; theo lớp: `drivable`: 1, `lane`: 2, `traffic_sign`: 1 |
 | **ID switch trước khi sửa** | 2 | — | Số lần tracker đổi ID trên cùng 1 vật |
 
 ## 2. Chi tiết từng track pre-label được đánh giá

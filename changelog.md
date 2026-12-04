@@ -9,3 +9,4 @@
 | v1 | 2026-12-04 | `EC-05` (Loại D) | Đỗ Phương Mạnh | Bổ sung vùng không gán cho timestamp/GPS Vietmap G39 (`c09` `y > 636, x > 735`) và quy tắc che đen `QCD-26`. | `lane` (`R1`) & `drivable` trên `c09` | Ghi nhận vào `sources.csv` |
 
 > **Lưu ý quy tắc buổi:** Khi Coach duyệt (`Approve`) 3 mã `CR-sun-01..03` trên Google Form của lớp, cập nhật cột *Trạng thái duyệt* trong file này và cột `status` trong `cr_forms.csv` thành `Approve`, sau đó chạy lại `python code/qc_and_decision.py` để quyết định tự động chuyển từ `Hold` sang `Release`.
+
